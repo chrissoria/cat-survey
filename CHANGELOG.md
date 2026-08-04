@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   completing the two-stage survey workflow (`explore()` ->
   `collapse_themes()`) without a second import. Its prompts are
   self-contained rather than domain-keyed, so no survey wrapping applies.
+- README documents the two-stage workflow (`explore()` -> `collapse_themes()`)
+  and lists `collapse_themes()` in the API table.
+
+### Changed
+- The `cat-stack` dependency floor is raised from `>=1.6.3` to `>=2.5.0`: the
+  `collapse_themes` re-export (with `top_n`/`prune`) requires it, and the old
+  floor would have made `import catsurvey` fail against a pre-2.4 engine.
 
 ## [0.2.3] - 2026-07-03
 

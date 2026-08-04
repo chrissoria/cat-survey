@@ -43,6 +43,27 @@ result = catsurvey.extract(
 print(result["top_categories"])
 ```
 
+For finer control, run the two stages yourself: `explore()` builds a
+frequency-ranked inventory of raw category labels, and `collapse_themes()`
+(re-exported from the cat-stack engine) consolidates it into a deduplicated
+taxonomy — string-similarity and embedding pre-merge, quality-controlled LLM
+merge passes, and an optional count-guided reduction to the `top_n` most
+common categories. `extract()` chains these two stages for you.
+
+```python
+raw_labels = catsurvey.explore(          # list[str]: every label, with repeats
+    input_data=responses,
+    api_key="sk-...",
+    survey_question="What changes would you suggest for the workplace?",
+)
+themes = catsurvey.collapse_themes(      # list[str]: consolidated taxonomy
+    input_data=raw_labels,
+    api_key="sk-...",
+    description="What changes would you suggest for the workplace?",
+    top_n=12,
+)
+```
+
 ### Summarize responses
 
 ```python
@@ -70,6 +91,7 @@ All `cat-stack` parameters (multi-model ensemble, batch mode, chain-of-thought, 
 | `classify()` | Classify responses into predefined categories |
 | `extract()` | Discover and normalize categories from responses |
 | `explore()` | Raw category extraction (no deduplication) |
+| `collapse_themes()` | Consolidate an explore() inventory into a deduplicated taxonomy (re-export from cat-stack) |
 | `summarize()` | Summarize responses (pass-through to cat-stack) |
 
 ## Ecosystem
