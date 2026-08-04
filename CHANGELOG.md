@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   placeholder key. Mirrors the same fix in the cat-stack engine (2.5.x).
 
 ### Changed
-- The `cat-stack` dependency floor is raised from `>=1.6.3` to `>=2.5.0`: the
+- The `cat-stack` dependency floor is raised from `>=1.6.3` to `>=2.5.1`: the
   `collapse_themes` re-export (with `top_n`/`prune`) requires it, and the old
   floor would have made `import catsurvey` fail against a pre-2.4 engine.
 
