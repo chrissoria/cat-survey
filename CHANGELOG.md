@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   self-contained rather than domain-keyed, so no survey wrapping applies.
 - README documents the two-stage workflow (`explore()` -> `collapse_themes()`)
   and lists `collapse_themes()` in the API table.
+- **`[agent]` and `[codex-agent]` extras** — install the Claude- and
+  ChatGPT-subscription backends (`pip install "cat-survey[agent]"`), mirroring
+  cat-stack's extras of the same names.
+
+### Fixed
+- `extract()` and `explore()` no longer require `api_key` as a positional
+  argument — it defaults to `None`, so the subscription/CLI backends
+  (`claude-code`, `claude-agent`, `codex-agent`) and `ollama` work without a
+  placeholder key. Mirrors the same fix in the cat-stack engine (2.5.x).
 
 ### Changed
 - The `cat-stack` dependency floor is raised from `>=1.6.3` to `>=2.5.0`: the

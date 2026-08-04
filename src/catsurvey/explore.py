@@ -9,7 +9,7 @@ from ._utils import build_survey_description
 
 def explore(
     input_data,
-    api_key,
+    api_key=None,
     survey_question="",
     description="",
     **kwargs,
@@ -23,8 +23,9 @@ def explore(
     ----------
     input_data : list[str] or str
         Survey responses to analyze.
-    api_key : str
-        API key for the LLM provider.
+    api_key : str, optional
+        API key for the LLM provider. Not required for subscription/CLI
+        backends (`claude-code`, `claude-agent`, `codex-agent`) or `ollama`.
     survey_question : str
         The survey question that respondents answered.
     description : str

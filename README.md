@@ -15,7 +15,11 @@ With optional extras:
 ```bash
 pip install "cat-survey[pdf]"         # PDF survey processing
 pip install "cat-survey[embeddings]"  # Embedding-based similarity scoring
+pip install "cat-survey[agent]"       # Claude-subscription backend (model_source="claude-agent")
+pip install "cat-survey[codex-agent]" # ChatGPT-subscription backend (model_source="codex-agent")
 ```
+
+The subscription backends authenticate through your Claude or ChatGPT plan instead of a metered API key — pass `model_source="claude-agent"` (or `"codex-agent"`) and leave `api_key` unset. `model_source="claude-code"` (the Claude Code CLI, if installed) needs no extra at all.
 
 ## Quick Start
 
