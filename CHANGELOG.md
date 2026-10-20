@@ -5,6 +5,30 @@ All notable changes to cat-survey will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-10-20
+
+### Changed
+- **`classify()` now sends cat-llm 0.0.97's survey prompt by default**
+  (`prompt_style="catllm_0.0.97"`, new in cat-stack 2.7.0):
+
+      A respondent was asked: {survey_question}.
+      Categorize this survey response "{response}" into the following categories that apply:
+      1. ...
+      Provide your work in JSON format where the number belonging to each category is the key and a 1 if the category is present and a 0 if it is not present as key values.
+
+  This is the wording behind the JSSAM survey-coding results, which scored
+  higher than the 0.3.x wording in that paper's round-2 comparison. Holding it
+  fixed keeps prompt wording constant across studies. A `description`, when
+  given, follows the question inside the same sentence.
+- **Results change.** 0.3.x sent `Context: A respondent was asked:
+  '{survey_question}'..` and `Categorize this text response`. Pass
+  `prompt_style="current"` to keep that prompt, or pin `cat-survey<0.4` /
+  `cat-stack<2.7` to reproduce earlier runs exactly.
+- The `cat-stack` dependency floor is raised to `>=2.7.0`.
+
+### Added
+- Unit tests for the prompt style (`tests/test_prompt_style.py`).
+
 ## [0.3.0] - 2026-08-04
 
 ### Added
