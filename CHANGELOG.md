@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
 ### Changed
 - **`classify()` now tells the model that no category may apply.** The default
   is `prompt_style="survey"` (new in cat-stack 2.9.0): the 0.4.x prompt plus the
@@ -19,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Results change.** Expect fewer 1s. Pass `prompt_style="catllm_0.0.97"` to
   keep the 0.4.x prompt and reproduce earlier runs.
 - The `cat-stack` dependency floor is raised to `>=2.9.0`.
+- Package description and links updated; the homepage is now catllm.com.
 
 ## [0.4.0] - 2026-10-20
 
