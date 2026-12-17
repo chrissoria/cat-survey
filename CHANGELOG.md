@@ -13,9 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   line `None of the categories may apply.` after the category list. In a test on
   two survey questions with Gemini 2.5 Flash and Qwen 3 (2026-12-14), the line cut
   false positives by 11-17%. Single-label prompts do not carry it.
-- **An "Other" category is added by default** when the list has no catch-all
-  (`add_other=None`, cat-stack's default; was `"prompt"`), as the last output column. Pass
-  `add_other=False` to keep only your own categories.
+- **The model is offered an "Other" category by default** when the list has no
+  catch-all (`add_other=None`, cat-stack's default; was `"prompt"`). Its column is
+  returned only with `add_other=True`. `False` leaves it out of the prompt.
 - **Results change.** Expect fewer 1s. Pass `prompt_style="catllm_0.0.97"` to
   keep the 0.4.x prompt and reproduce earlier runs.
 - The `cat-stack` dependency floor is raised to `>=2.9.0`.
