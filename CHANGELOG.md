@@ -5,6 +5,21 @@ All notable changes to cat-survey will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **`classify()` now tells the model that no category may apply.** The default
+  is `prompt_style="survey"` (new in cat-stack 2.9.0): the 0.4.x prompt plus the
+  line `None of the categories may apply.` after the category list. In a test on
+  two survey questions with Gemini 2.5 Flash and Qwen 3 (2026-12-14), the line cut
+  false positives by 11-17%. Single-label prompts do not carry it.
+- **An "Other" category is added by default** when the list has no catch-all
+  (`add_other=None`, cat-stack's default; was `"prompt"`), as the last output column. Pass
+  `add_other=False` to keep only your own categories.
+- **Results change.** Expect fewer 1s. Pass `prompt_style="catllm_0.0.97"` to
+  keep the 0.4.x prompt and reproduce earlier runs.
+- The `cat-stack` dependency floor is raised to `>=2.9.0`.
+
 ## [0.4.0] - 2026-10-20
 
 ### Changed
