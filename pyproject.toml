@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "cat-survey"
 dynamic = ["version"]
-description = "Survey response classification powered by LLMs"
+description = "Classify open-ended survey responses with LLMs: assign responses to your categories or find categories in the data"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
@@ -36,6 +36,7 @@ agent = ["cat-stack[agent]"]
 codex-agent = ["cat-stack[codex-agent]"]
 
 [project.urls]
+Homepage = "https://catllm.com"
 Documentation = "https://github.com/chrissoria/cat-survey#readme"
 Issues = "https://github.com/chrissoria/cat-survey/issues"
 Source = "https://github.com/chrissoria/cat-survey"

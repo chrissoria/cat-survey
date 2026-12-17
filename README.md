@@ -1,6 +1,8 @@
 # cat-survey
 
-Survey response classification powered by LLMs. A thin, survey-specific wrapper around [cat-stack](https://github.com/chrissoria/cat-stack).
+Classify open-ended survey responses with large language models (LLMs): assign each response to your own categories, or find categories in the data. Part of the [CatLLM](https://catllm.com) ecosystem and built on [cat-stack](https://github.com/chrissoria/cat-stack).
+
+Guides: [classifying survey responses in Python](https://catllm.com/guides/classify-open-ended-survey-responses-python.html), [accuracy compared with human coders](https://catllm.com/guides/llm-accuracy-survey-coding.html).
 
 `cat-survey` adds survey-specific prompt framing ("A respondent was asked: ...") on top of the domain-agnostic `cat-stack` engine — giving LLMs the context that responses come from a survey instrument.
 
